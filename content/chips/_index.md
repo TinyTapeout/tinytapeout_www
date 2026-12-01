@@ -20,7 +20,6 @@ These chips are currently open for submission! Tape out before the deadline to g
 | [TTGF26e](https://app.tinytapeout.com/shuttles/ttgf26e)†  | 2026-11-27 | 2026-12-07 | w.s Run \#3 | 2027-05-12  | 2027-06-09              |
 | [TTGF26d](https://app.tinytapeout.com/shuttles/ttgf26d)†  | 2026-09-23 | 2026-12-07 | w.s Run \#3 | 2027-05-12  | 2027-06-09              |
 | [TTGF26c](https://app.tinytapeout.com/shuttles/ttgf26c)   | 2026-09-22 | 2026-12-07 | w.s Run \#3 | 2027-05-12  | 2027-06-09              |
-| [TTSKY26d](https://app.tinytapeout.com/shuttles/ttsky26d) | 2026-09-22 | 2026-11-30 | CI-2612  | 2027-05-25     | 2027-06-25              |
 
 <small>† Tiles currently reserved for workshops. Unused tiles will be made available before the shuttle deadline.</small>
 
@@ -48,7 +47,8 @@ The following chips are planned for the future. The dates are estimates and may 
 
 | Run                                               | Launched   | Closed     | Shuttle  | Designs | Chips expected | Estimated shipping date |
 | ------------------------------------------------- | ---------- | ---------- | -------- | ------- | -------------- | ----------------------- |
-| [TTSKY26e](/chips/ttsky26e)                        | 2026-11-05 | 2026-11-30 | CI-2612  | 211     | 2027-05-25     | 2027-06-5              |
+| [TTSKY26e](/chips/ttsky26e)                        | 2026-11-05 | 2026-11-30 | CI-2612  | 211     | 2027-05-25     | 2027-06-25             |
+| [TTSKY26d](/chips/ttsky26d)                        | 2026-09-22 | 2026-11-30 | CI-2612  | 286     | 2027-05-25     | 2027-06-25             |
 | [TTIHP26b](/chips/ttihp26b)                        | 2026-07-27 | 2026-09-21 | IHP-2609 | 123     | 2027-06-30     | 2027-09-20             |
 | [TTSKY26c](/chips/ttsky26c)                        | 2026-05-26 | 2026-09-07 | CI-2609  | 242     | 2027-03-11     | 2027-04-11             |
 | [TTGF0p3](/chips/ttgf0p3)                          | 2026-06-01 | 2026-07-07 | WS-2606  | 32      | 2026-11-07     | None - test shuttle    |
