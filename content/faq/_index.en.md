@@ -10,7 +10,7 @@ weight: 90
 
 ## I’m stuck, how can I get support?
 
-Join the [discord community with this link](https://discord.gg/rPK2nSjxy8).
+Join the [discord community with this link](https://tinytapeout.com/discord).
 
 # Chip Specs for TT04 to TT10
 
