@@ -10,7 +10,7 @@ weight: 90
 
 ## I’m stuck, how can I get support?
 
-Join the [discord community with this link](https://discord.gg/rPK2nSjxy8).
+Join the [discord community with this link](https://tinytapeout.com/discord).
 
 # Chip Specs for TT04 to TT10
 
@@ -51,6 +51,86 @@ You can find an up to date estimate for each shuttle in the [chips page](/chips)
 ## What is the price?
 
 You can use our handy [calculator](https://app.tinytapeout.com/calculator?tiles=1&pcbs=1) to check pricing.
+
+## What is a coupon?
+
+A coupon is a code that gives you a bundle of Tiny Tapeout items for free or prepaid, for example through a workshop, a
+university course or a sponsor. A coupon can include:
+
+- **Tiles**: space on the chip for your design
+- **DevKits**: the board your chip is shipped on
+- **Analog pins**: for analog designs
+
+Each coupon can be used once.
+
+## How can I get coupons?
+
+Please contact us at support@tinytapeout.com to discuss how we can help you.
+
+## How do I redeem a coupon?
+
+1. Go to [app.tinytapeout.com/redeem](https://app.tinytapeout.com/redeem) and sign in with GitHub.
+2. Choose the shuttle (the chip run) you want to use it on.
+3. Enter the code and click "Validate". You will see what the coupon includes and, if it has one, its expiry date.
+4. Click "Redeem".
+
+You can also redeem a coupon while creating a project.
+
+Good to know:
+
+- **Everything on the coupon is added at once**, to your account, on the shuttle you chose.
+- **The shuttle choice is final.** Redeemed items cannot be moved to another shuttle, and the coupon cannot be used again, even if you do not use everything it gave you.
+- **Redeem early.** You do not need a finished design to redeem. Redeeming secures your tiles; you can submit the design later, up to the shuttle deadline.
+
+A coupon can also have its own expiry date, shown when you click "Validate". After that date the coupon cannot be
+redeemed at all.
+
+## What are reserved tiles?
+
+Some workshops and programmes have tiles reserved for them on a specific shuttle, so the shuttle cannot sell out
+before their participants redeem.
+
+- A programme's coupons **only work on the shuttle that holds the reservation.** Pick that shuttle when redeeming.
+- The shuttle page on the app lists each reservation, how many of its tiles have been redeemed, and when it expires.
+
+### When do reserved tiles expire?
+
+A reservation ends a set time before the shuttle deadline, shown to you on the shuttle page. After that, tiles not yet
+redeemed go back on general sale.
+
+Your coupon will still work on the same shuttle, but only while the shuttle has free tiles. If the shuttle has filled
+up, the coupon can no longer be redeemed there. **Make sure you redeem your coupon before the reservation expires**,
+even if your project is not yet ready.
+
+## I've redeemed my coupon, now what?
+
+1. Create your project in the app and link it to your GitHub repository.
+2. Submit it **before the shuttle deadline**. Your redeemed tiles are used when you submit.
+
+Unused tiles do not carry over to a later shuttle.
+
+{{% notice info %}}
+**Information for teachers and team leads:**
+\
+\
+You can transfer unused tiles to someone else via the app, using to their GitHub username. This must be done before the
+deadline. Devkits cannot be transferred.
+{{% /notice %}}
+
+### Coupon redemption error messages
+
+| Message                                            | What it means                                                                          |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| "Coupon not found" / "Coupon does not exist"       | Check the code for typos and extra characters                                          |
+| "Coupon has already been used"                     | Each code works once. If you did not use it, contact whoever gave it to you            |
+| "Coupon has expired"                               | The coupon's own expiry date has passed                                                |
+| "This coupon can only be redeemed on ..."          | It is a programme coupon: choose the shuttle named in the message                      |
+| "Sorry, not enough tiles available on the shuttle" | The shuttle is full, or its free tiles are reserved for other programmes               |
+| "... the shuttle has sold out of subsidized PCBs"  | The coupon includes a discounted DevKit and that shuttle's discounted DevKits are gone |
+| "Coupons cannot be redeemed on this shuttle."      | That shuttle is invite-only; ask in its Discord channel                                |
+
+Still stuck? Ask in the [Tiny Tapeout Discord](https://tinytapeout.com/discord) or contact the person who gave you the
+coupon.
 
 ## How many chips will I receive? Can I order more?
 
