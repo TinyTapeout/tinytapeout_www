@@ -82,7 +82,7 @@ This is for the SkyWater 130nm PDK.
 ```sh
 export PDK_ROOT=~/ttsetup/pdk
 export PDK=sky130A
-export LIBRELANE_TAG=3.0.14
+export LIBRELANE_TAG=3.0.17
 ```
 {{% /tab %}}
 
@@ -100,15 +100,17 @@ This is for IHP projects using the IHP SG13CMOS5L PDK.
 ```sh
 export PDK_ROOT=~/ttsetup/pdk
 export PDK=ihp-sg13cmos5l
-export LIBRELANE_TAG=3.1.0.dev4
+export LIBRELANE_TAG=3.1.0.dev8
 ```
 {{% /tab %}}
 {{< /tabs >}}
 
 {{% notice note %}}
-The values of these values may change in the future - you can consult the [tt-gds-action](https://github.com/TinyTapeout/tt-gds-action/blob/main/action.yml)
-yaml for the latest values (look at the "default" value for the input called "librelane-version").
-IHP SG13CMOS5L requires LibreLane 3.1.0.dev4 or newer.
+These values may change in the future. Use the LibreLane version that your shuttle's GitHub Action uses: open
+[tt-gds-action/action.yml](https://github.com/TinyTapeout/tt-gds-action/blob/main/action.yml) at the tag from your
+project's `.github/workflows/gds.yaml` (e.g. `ttihp27a`) and look for `LIBRELANE_VERSION` in the "Set up environment
+variables" step. LibreLane also selects the PDK version, so a different LibreLane version may harden your project with a
+different PDK than the one precheck uses.
 {{% /notice %}}
 
 ## 5. Install LibreLane
