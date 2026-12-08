@@ -16,12 +16,9 @@ These chips are currently open for submission! Tape out before the deadline to g
 
 | Run                                                       | Launched   | Closes     | Shuttle  | Chips expected | Estimated shipping date |
 | --------------------------------------------------------- | ---------- | ---------- | -------- | -------------- | ----------------------- |
-| [TTGF26f](https://app.tinytapeout.com/shuttles/ttgf26f)†  | 2026-11-27 | 2026-12-07 | w.s Run \#3 | 2027-05-12  | 2027-06-09              |
-| [TTGF26e](https://app.tinytapeout.com/shuttles/ttgf26e)†  | 2026-11-27 | 2026-12-07 | w.s Run \#3 | 2027-05-12  | 2027-06-09              |
-| [TTGF26d](https://app.tinytapeout.com/shuttles/ttgf26d)†  | 2026-09-23 | 2026-12-07 | w.s Run \#3 | 2027-05-12  | 2027-06-09              |
-| [TTGF26c](https://app.tinytapeout.com/shuttles/ttgf26c)   | 2026-09-22 | 2026-12-07 | w.s Run \#3 | 2027-05-12  | 2027-06-09              |
+| [TTGF26g](https://app.tinytapeout.com/shuttles/ttgf26g)†  | 2026-12-07 | 2026-12-11 | w.s Run \#3 | 2027-05-12  | 2027-06-09              |
 
-<small>† Tiles currently reserved for workshops. Unused tiles will be made available before the shuttle deadline.</small>
+<small>† Tiles currently reserved for workshops. Unused tiles may be made available before the shuttle deadline.</small>
 
 {{% notice note %}}
 Tiles and PCBs for open shuttles can be prepurchased at [app.tinytapeout.com/prepurchase](https://app.tinytapeout.com/prepurchase).
@@ -47,6 +44,11 @@ The following chips are planned for the future. The dates are estimates and may 
 
 | Run                                               | Launched   | Closed     | Shuttle  | Designs | Chips expected | Estimated shipping date |
 | ------------------------------------------------- | ---------- | ---------- | -------- | ------- | -------------- | ----------------------- |
+| [TTBOAT26](/chips/ttboat26)                        | 2026-11-02 | 2026-12-07 | w.s Run \#3 | 39   | 2027-05-12     | 2027-06-09             |
+| [TTGF26f](/chips/ttgf26f)                          | 2026-11-27 | 2026-12-07 | w.s Run \#3 | 174  | 2027-05-12     | 2027-06-09             |
+| [TTGF26e](/chips/ttgf26e)                          | 2026-11-27 | 2026-12-07 | w.s Run \#3 | 140  | 2027-05-12     | 2027-06-09             |
+| [TTGF26d](/chips/ttgf26d)                          | 2026-09-23 | 2026-12-07 | w.s Run \#3 | 156  | 2027-05-12     | 2027-06-09             |
+| [TTGF26c](/chips/ttgf26c)                          | 2026-09-22 | 2026-12-07 | w.s Run \#3 | 76   | 2027-05-12     | 2027-06-09             |
 | [TTSKY26e](/chips/ttsky26e)                        | 2026-11-05 | 2026-11-30 | CI-2612  | 211     | 2027-05-25     | 2027-06-25             |
 | [TTSKY26d](/chips/ttsky26d)                        | 2026-09-22 | 2026-11-30 | CI-2612  | 286     | 2027-05-25     | 2027-06-25             |
 | [TTIHP26b](/chips/ttihp26b)                        | 2026-07-27 | 2026-09-21 | IHP-2609 | 123     | 2027-06-30     | 2027-09-20             |
