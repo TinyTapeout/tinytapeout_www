@@ -20,7 +20,7 @@ enableGitInfo = true
   themeVariant = "tinytapeout"
   defaultContentLanguage = 'en'
   disableLightbox = true
-  workshopFeedbackLink = "https://docs.google.com/forms/d/e/1FAIpQLSdYrZURWjwJmQEUaJQWLzhKe898CA2mClZJ4b1pbinPrsovvg/viewform?usp=header"
+  workshopFeedbackLink = "https://docs.google.com/forms/d/e/1FAIpQLScM25_OZciwgxb9CnCPoh8l4fSq7jASalHgAu5R7KBWasZGCA/viewform?usp=header"
   workshopFoundry = "gf"
   wokwiWizardShuttle = "ttgf26g" # to disable, simply comment it out
 
