@@ -15,8 +15,8 @@ Read how it works [here](https://www.techrxiv.org/users/799365/articles/1165896-
 
 # Our open shuttles
 
-{{< countdown shuttle="ttgf26c" name="GF26c"  deadline="2026-12-07T20:00:00Z" pcbs="200" >}}
-{{< countdown shuttle="ttgf26e" name="GF26e"  deadline="2026-12-07T20:00:00Z" pcbs="200" >}}
+There are no open shuttles at the moment, check back soon or have a look at the [future planned shuttles](chips/#future-chips)
+on our chips page.
 
 # Get started
 
