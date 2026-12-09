@@ -45,19 +45,20 @@ export function ProjectPage({
   const scanchain = scanchainShuttles.includes(shuttle);
 
   const gdsMacro = project.type === 'subtile' ? project.subtile_group : project.macro;
+  const pdk = getShuttlePdk(shuttle);
 
   const renderUrl = `https://raw.githubusercontent.com/TinyTapeout/tinytapeout-project-renders/main/shuttles/${shuttle}/${gdsMacro}/render.png`;
 
   const oasUrl = `https://shuttle-assets.tinytapeout.com/${shuttle}/${gdsMacro}/${gdsMacro}.oas`;
   const threeDViewerParams = new URLSearchParams({
     model: oasUrl,
-    pdk: getShuttlePdk(shuttle),
+    pdk: pdk,
   });
   const threeDViewerUrl = `https://gds-viewer.tinytapeout.com/?${threeDViewerParams.toString()}`;
 
   const tinyExplorerParams = new URLSearchParams({
     file: oasUrl,
-    pdk: getShuttlePdk(shuttle),
+    pdk: pdk,
   });
   const tinyExplorerUrl = `https://gds-explorer.tinytapeout.com/viewer?${tinyExplorerParams.toString()}`;
 

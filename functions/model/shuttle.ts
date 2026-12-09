@@ -71,7 +71,7 @@ export async function loadShuttleMapSvg(context: Context, shuttle: string) {
 const cmos5lShuttles = ['ttihp0p4'];
 
 export function getShuttlePdk(shuttle: string) {
-  if (shuttle.startsWith('ttgf')) {
+  if (shuttle.startsWith('ttgf') || shuttle.startsWith('ttboat')) {
     return 'gf180mcuD';
   }
   if (shuttle.startsWith('ttihp')) {
