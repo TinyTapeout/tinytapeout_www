@@ -15,8 +15,10 @@ Read how it works [here](https://www.techrxiv.org/users/799365/articles/1165896-
 
 # Our open shuttles
 
-There are no open shuttles at the moment, check back soon or have a look at the [future planned shuttles](chips/#future-chips)
-on our chips page.
+<!-- There are no open shuttles at the moment, check back soon or have a look at the [future planned shuttles](chips/#future-chips)
+on our chips page. -->
+
+{{< countdown shuttle="ttihp27a" name="IHP27a"  deadline="2027-03-08T20:00:00Z" pcbs="100" >}}
 
 # Get started
 
