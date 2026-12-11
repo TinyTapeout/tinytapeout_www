@@ -143,6 +143,12 @@ Notice that this command **requires you to have Docker** (or a compatible contai
 ./tt/tt_tool.py --pdk $PDK --harden
 ```
 
+{{% notice info %}}
+If your design is too large to harden via GitHub Actions (i.e. the action is killed before it completes), you can submit
+a locally hardened version instead.  Refer to the [dedicated section](#submitting-a-locally-hardened-version-of-your-design)
+for more info.
+{{% /notice %}}
+
 It's also recommended to run the following command, checking for any synthesis / clock warnings:
 
 ```sh
@@ -250,3 +256,47 @@ then you can use `tt_tool` to generate a render of the GDS as follows:
 ```
 
 The resulting optimised PNG file is called `gds_render.png` (but note that other `gds_render*` intermediate files are also left behind).
+
+## Submitting a locally hardened version of your design
+
+If your design is too large or complex to finish hardening using the GitHub Actions, or if you want to submit a custom
+GDS, then you can do so using our [custom GDS GitHub Action](https://github.com/TinyTapeout/tt-gds-action/blob/main/custom_gds/action.yml).
+This will package your design into a submission-compatible format, which can then be accepted onto the shuttle.
+
+You need to firstly harden your design, locate the relevant GDS and LEF files, and then commit these into your project
+repository. The required GDS and LEF files are typically found at `runs/wokwi/final/gds/` and `runs/wokwi/final/lef/`
+(relative to the root of your project).
+
+Now you can update the project workflow to use the custom GDS action. Open `.github/workflows/gds.yaml` and look for the
+following section:
+
+```yaml
+jobs:
+    gds:
+        runs-on: ...
+        steps:
+            - name: checkout repo
+            [...]
+
+            - name: Build GDS
+            [...]
+[...]
+```
+
+Replace the `Build GDS` step of the `gds` job with the following, replacing `<EXAMPLE>` with the relevant information:
+
+```yaml
+- name: Create and publish the GDS artifact
+  uses: TinyTapeout/tt-gds-action/custom_gds@<EXAMPLE>
+  with:
+    top_module: <EXAMPLE>
+    gds_path: gds/<EXAMPLE>.gds
+    lef_path: lef/<EXAMPLE>.lef
+    verilog_path: src/<EXAMPLE>.lef
+    pdk: <EXAMPLE>
+```
+
+You can use our analog template workflows for reference, see the [submission templates](/#submission-templates) section
+on our homepage and pick the relevant shuttle.
+
+Finally, commit the changes to `gds.yaml` (don't forget to commit your GDS/LEF too) and push them to GitHub.
