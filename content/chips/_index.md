@@ -16,10 +16,7 @@ These chips are currently open for submission! Tape out before the deadline to g
 
 | Run                                                       | Launched   | Closes     | Shuttle  | Chips expected | Estimated shipping date |
 | --------------------------------------------------------- | ---------- | ---------- | -------- | -------------- | ----------------------- |
-| [TTGF26g](https://app.tinytapeout.com/shuttles/ttgf26g)†  | 2026-12-07 | 2026-12-11 | w.s Run \#3 | 2027-05-12  | 2027-06-09              |
 | [TTIHP27a](https://app.tinytapeout.com/shuttles/ttihp27a) | 2026-12-10 | 2027-03-08 | IHP-2703 | 2027-07-12     | 2027-08-23              |
-
-<small>† Tiles currently reserved for workshops. Unused tiles may be made available before the shuttle deadline.</small>
 
 {{% notice note %}}
 Tiles and PCBs for open shuttles can be prepurchased at [app.tinytapeout.com/prepurchase](https://app.tinytapeout.com/prepurchase).
@@ -44,6 +41,7 @@ The following chips are planned for the future. The dates are estimates and may 
 
 | Run                                               | Launched   | Closed     | Shuttle  | Designs | Chips expected | Estimated shipping date |
 | ------------------------------------------------- | ---------- | ---------- | -------- | ------- | -------------- | ----------------------- |
+| [TTGF26g](/chips/ttgf26g)†                         | 2026-12-07 | 2026-12-11 | w.s Run \#3 | 135  | 2027-05-12     | 2027-06-09             |
 | [TTBOAT26](/chips/ttboat26)                        | 2026-11-02 | 2026-12-07 | w.s Run \#3 | 39   | 2027-05-12     | 2027-06-09             |
 | [TTGF26f](/chips/ttgf26f)                          | 2026-11-27 | 2026-12-07 | w.s Run \#3 | 174  | 2027-05-12     | 2027-06-09             |
 | [TTGF26e](/chips/ttgf26e)                          | 2026-11-27 | 2026-12-07 | w.s Run \#3 | 140  | 2027-05-12     | 2027-06-09             |
