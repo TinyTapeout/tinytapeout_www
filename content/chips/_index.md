@@ -41,7 +41,7 @@ The following chips are planned for the future. The dates are estimates and may 
 
 | Run                                               | Launched   | Closed     | Shuttle  | Designs | Chips expected | Estimated shipping date |
 | ------------------------------------------------- | ---------- | ---------- | -------- | ------- | -------------- | ----------------------- |
-| [TTGF26g](/chips/ttgf26g)†                         | 2026-12-07 | 2026-12-11 | w.s Run \#3 | 135  | 2027-05-12     | 2027-06-09             |
+| [TTGF26g](/chips/ttgf26g)                          | 2026-12-07 | 2026-12-11 | w.s Run \#3 | 135  | 2027-05-12     | 2027-06-09             |
 | [TTBOAT26](/chips/ttboat26)                        | 2026-11-02 | 2026-12-07 | w.s Run \#3 | 39   | 2027-05-12     | 2027-06-09             |
 | [TTGF26f](/chips/ttgf26f)                          | 2026-11-27 | 2026-12-07 | w.s Run \#3 | 174  | 2027-05-12     | 2027-06-09             |
 | [TTGF26e](/chips/ttgf26e)                          | 2026-11-27 | 2026-12-07 | w.s Run \#3 | 140  | 2027-05-12     | 2027-06-09             |
