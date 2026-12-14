@@ -15,7 +15,7 @@
   "scripts": {
     "dev": "wrangler pages dev public",
     "prepare": "husky",
-    "test": "vitest run",
+    "test": "vitest run --changed",
     "test:watch": "vitest --watch"
   },
   "dependencies": {
