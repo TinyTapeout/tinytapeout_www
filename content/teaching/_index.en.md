@@ -84,6 +84,7 @@ If you have questions about how Tiny Tapeout works, how to use Wokwi, or need mo
   {{< customer-card "University of Würzburg" "julius_maximilians_universitat_wurzburg_logo.jpeg" "https://www.informatik.uni-wuerzburg.de/ce/" >}} 
   {{< customer-card "Danmarks Tekniske Universitet" "DTU_Logo_Hvid.jpg" "https://www.dtu.dk/" >}} 
   {{< customer-card "De La Salle University" "dlsu.png" "https://www.dlsu.edu.ph" >}}
+  {{< customer-card "Cal Poly Pomona" "cal-poly-pomona.png" "https://www.cpp.edu/" >}}
 </div>
 
 # Sign up to the mailing list
