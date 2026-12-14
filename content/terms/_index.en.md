@@ -83,7 +83,7 @@ You hereby undertake and agree to comply with all applicable national and foreig
 6.2.
 You are solely and exclusively liable for ensuring that your Designs and/or Design Documentation, the submission thereof for the purposes set forth in these Terms, and the inclusion of your Designs on a Chip hereunder complies with applicable Export Control Laws, including, without limitation, the determination to seek or obtain any required licenses or approvals. You shall not, without obtaining any prior authorization from applicable governmental
 authorities required by applicable Export Control Laws, directly or indirectly, sell, export, reexport, transfer, divert, or otherwise dispose of any Chips or components thereof to any
-country, territory, entity, or person prohibited by applicable Export Control Laws, including, for the avoidance of doubt, (i) any country or territory subject to comprehensive, government-wide, or broad sectoral sanctions (currently consisting of Belarus, Cuba, Iran, North Korea, Russia, Syria, Venezuela, and the Crimea, Donetsk, Kherson, Luhansk, and Zaporizhzhia regions of Ukraine) (together, “**Sanctioned Countries**”), (ii) any individual or entity designated on OFAC’s List of Specially Designated Nationals and Blocked Persons or the U.S. Department of Commerce’s Entity List, Denied Persons List, Unverified List, or Military End-User List, or (iii)
+country, territory, entity, or person prohibited by applicable Export Control Laws, including, for the avoidance of doubt, (i) any country or territory subject to comprehensive, government-wide, or broad sectoral sanctions (currently consisting of Belarus, Cuba, Iran, North Korea, Russia, Venezuela, and the Crimea, Donetsk, Kherson, Luhansk, and Zaporizhzhia regions of Ukraine) (together, “**Sanctioned Countries**”), (ii) any individual or entity designated on OFAC’s List of Specially Designated Nationals and Blocked Persons or the U.S. Department of Commerce’s Entity List, Denied Persons List, Unverified List, or Military End-User List, or (iii)
 any entity owned 50% or greater, or otherwise controlled by, the persons described in (ii) (such persons in (ii) and (iii), together, “**Sanctioned Persons**”).
 
 
@@ -158,4 +158,4 @@ These Terms shall be governed by the laws of the Netherlands, without reference 
 
 ## Last Updated
 
-August 7th, 2026.
+December 14th, 2026.
