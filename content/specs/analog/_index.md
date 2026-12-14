@@ -23,7 +23,7 @@ If you end up with pins which are not being driven and are floating, please eith
 see our guide on [laying out standard cells with Magic](/guides/laying-standard-cells-with-magic).
 
 There is an analog switch (`tt_asw_3v3`) placed between the analog pins of your project and the output pads of the chip.
-The design files of the [analog switch are available on GitHub](https://github.com/TinyTapeout/tt-multiplexer/tree/dev/asw/sky130/tt_asw_3v3).
+The design files of the [analog switch are available on GitHub](https://github.com/TinyTapeout/tt-multiplexer/tree/main/asw/sky130/tt_asw_3v3).
 The overall GPIO configuration of the chip can be found there [too](https://github.com/TinyTapeout/tt-multiplexer/blob/main/ol2/tt_top/openframe_project_wrapper.v#L166).
 It is shown below for convenience but is subject to change at any time.
 

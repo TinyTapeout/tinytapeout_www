@@ -15,7 +15,7 @@ Just under 4 years ago, we submitted the [first Tiny Tapeout](news/tt01-launch/)
 
 From a lottery shuttle to multiple fabs, from hundreds of designs to thousands, from students and hobbyists to professional engineers, we've gone from proving that community-driven chip design was possible to establishing it as a viable path forward! 
 
-And what's even more amazing is that the demand keeps growing faster than we can make shuttles! [TTGF26a](/news-ttgf26a-opens) sold out with two weeks still left. So we had to open [TTGF26b](/chips/ttgf26b/) immediately to catch the wave of projects.
+And what's even more amazing is that the demand keeps growing faster than we can make shuttles! [TTGF26a](/news/ttgf26a-opens/) sold out with two weeks still left. So we had to open [TTGF26b](/chips/ttgf26b/) immediately to catch the wave of projects.
 
 Yesterday we closed [TTGF26b](/chips/ttgf26b/).
 
