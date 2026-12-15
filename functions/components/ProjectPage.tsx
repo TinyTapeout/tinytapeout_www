@@ -3,6 +3,7 @@
 
 import MarkdownIt from 'markdown-it';
 import React from 'react';
+import sanitizeHTML from 'sanitize-html';
 import { IProjectFeedbackList, summarizeFeedback } from '../model/feedback.js';
 import {
   markdownHeadingLimiter,
@@ -16,6 +17,51 @@ import { PinoutTable } from './PinoutTable.js';
 import { ProjectFeedbackList } from './ProjectFeedbackList.js';
 import { ScanchainSwitches } from './ScanchainSwitches.js';
 import { ShuttleMap } from './ShuttleMap.js';
+
+const ALLOWED_HTML_TAGS = [
+  'h1',
+  'h2',
+  'h3',
+  'h4',
+  'h5',
+  'h6',
+  'blockquote',
+  'div',
+  'figcaption',
+  'figure',
+  'hr',
+  'li',
+  'ol',
+  'p',
+  'pre',
+  'ul',
+  'a',
+  'b',
+  'br',
+  'code',
+  'em',
+  'i',
+  'kbd',
+  'q',
+  's',
+  'small',
+  'strong',
+  'sub',
+  'sup',
+  'u',
+  'var',
+  'caption',
+  'col',
+  'colgroup',
+  'table',
+  'tbody',
+  'td',
+  'tfoot',
+  'th',
+  'thead',
+  'tr',
+  'img',
+];
 
 export interface IProjectPropProps {
   shuttle: string;
@@ -39,7 +85,9 @@ export function ProjectPage({
   markdownHeadingLimiter(md, 3);
 
   const docsWithoutComments = docs.replace(/<!--[\s\S]*?-->/g, '');
-  const projectDocs = md.render(docsWithoutComments);
+  const projectDocs = sanitizeHTML(md.render(docsWithoutComments), {
+    allowedTags: ALLOWED_HTML_TAGS,
+  });
 
   const hasAnalogPins = project.analog_pins?.length || false;
   const scanchain = scanchainShuttles.includes(shuttle);
