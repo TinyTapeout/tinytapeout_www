@@ -27,15 +27,24 @@ export async function loadProjectDocs(shuttle: string, project: string) {
 }
 
 export function markdownImagePathTransformer(shuttle: string, macro: string) {
-  return (tokens: Token[], idx: number) => {
+  return (
+    tokens: Token[],
+    idx: number,
+    options: MarkdownIt.Options,
+    env: any,
+    self: MarkdownIt.Renderer,
+  ) => {
     const token = tokens[idx];
     let src = token.attrGet('src');
     const alt = token.content;
     if (src?.toLowerCase().includes('://') == false) {
       const normalizedSrc = src.replace(/^(\.\.\/)*(\.\.)?\/+docs\//g, '');
       src = `https://index.tinytapeout.com/${shuttle}/${macro}/docs/${normalizedSrc}`;
+      token.attrSet('src', src);
     }
-    return `<img src="${src}" alt="${alt}" loading="lazy" />`;
+    token.attrSet('alt', alt);
+    token.attrSet('loading', 'lazy');
+    return self.renderToken(tokens, idx, options);
   };
 }
 
