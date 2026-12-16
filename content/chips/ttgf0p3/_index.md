@@ -24,7 +24,7 @@ hidden: true
 
 GF180mcuD support for Tiny Tapeout was funded by [Tillitis](https://www.tillitis.se/) and [Wit](https://wit.com).
 
-The manufacturing of Tiny Tapeout GF 0p2 silicon was funded [wafer.space](https://wafer.space) as part of their mission to support open source silicon.
+The manufacturing of Tiny Tapeout GF 0p3 silicon was funded [wafer.space](https://wafer.space) as part of their mission to support open source silicon.
 
 ## Chip map
 
