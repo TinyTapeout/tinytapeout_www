@@ -48,7 +48,7 @@ function formatShuttleTable({
         <tr>
           <td>
             {project.address}
-            {project.type == 'subtile' ? `/${project.subtile_addr}` : null}
+            {project.type == 'subtile' ? `-${project.subtile_addr}` : null}
           </td>
           <td>
             <a href={project.macro}>{title}</a>
