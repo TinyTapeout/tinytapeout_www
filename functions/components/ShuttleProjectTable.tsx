@@ -3,6 +3,7 @@
 
 import React from 'react';
 import { IShuttleIndexProject } from '../model/shuttle.js';
+import sanitize from 'sanitize-html';
 
 function compareShuttleProjects(
   a: Pick<IShuttleIndexProject, any>,
@@ -37,6 +38,11 @@ function formatShuttleTable({
 
   sortedProjects.forEach((project) => {
     if (project.type == 'group') return;
+
+    const title = sanitize(project.title, { allowedTags: [] });
+    const author = sanitize(project.author, { allowedTags: [] });
+    const description = sanitize(project.description, { allowedTags: [] });
+
     projectEntries.push(
       <React.Fragment key={project.macro}>
         <tr>
@@ -45,10 +51,10 @@ function formatShuttleTable({
             {project.type == 'subtile' ? `/${project.subtile_addr}` : null}
           </td>
           <td>
-            <a href={project.macro}>{project.title}</a>
+            <a href={project.macro}>{title}</a>
           </td>
-          <td>{project.author}</td>
-          <td>{project.description}</td>
+          <td>{author}</td>
+          <td>{description}</td>
         </tr>
       </React.Fragment>,
     );
