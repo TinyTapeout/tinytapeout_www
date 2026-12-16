@@ -10,6 +10,7 @@ import { isSkipCache } from '../../../utils/cache.js';
 import { fetchTextAsset } from '../../../utils/context.js';
 import { notFound } from '../../../utils/notFound.js';
 import { getBaseURL } from '../../../utils/urls.js';
+import sanitize from 'sanitize-html';
 
 const cache = caches.default;
 
@@ -70,6 +71,9 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
     title = `${projectInfo.address} ${projectInfo.title}`;
   }
 
+  // no tags allowed in title
+  title = sanitize(title, { allowedTags: [] });
+
   const previewImageUrl = getBaseURL(context) + `/chips/${shuttle}/${project}/social-preview`;
 
   const response = new Response(
@@ -88,7 +92,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       .replaceAll('__ttreplace_project_id__', project)
       .replaceAll('{{SHUTTLE_TITLE}}', shuttleIndex.name)
       .replaceAll('{{TITLE}}', title)
-      .replaceAll('{{DESCRIPTION}}', projectInfo.description)
+      .replaceAll('{{DESCRIPTION}}', sanitize(projectInfo.description, { allowedTags: [] }))
       .replaceAll(
         '{{CONTENT}}',
         renderToString(
