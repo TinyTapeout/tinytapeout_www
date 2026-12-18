@@ -33,8 +33,8 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
   }
 
   const response = new Response(
-    templateText.replaceAll(
-      '{{CONTENT}}',
+    // A replacer function, so `$&`, `$'` in project titles stay literal.
+    templateText.replaceAll('{{CONTENT}}', () =>
       renderToString(<SiliconProvenProjects feedback={feedback} />),
     ),
     {

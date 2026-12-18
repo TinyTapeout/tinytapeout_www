@@ -58,8 +58,8 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
   }
 
   response = new Response(
-    baseContent.replaceAll(
-      '{{CONTENT}}',
+    // A replacer function, so `$&`, `$'` in project titles stay literal.
+    baseContent.replaceAll('{{CONTENT}}', () =>
       renderToString(ShuttlePage({ shuttle, shuttleInfo, shuttleSVG })),
     ),
     { headers: responseHeaders },
