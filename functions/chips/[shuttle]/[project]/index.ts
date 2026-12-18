@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Copyright (C) 2024, Tiny Tapeout LTD
+// Copyright (C) 2026, Tiny Tapeout B.V.
 
 import { renderToString } from 'react-dom/server';
 import { ProjectPage } from '../../../components/ProjectPage.js';
@@ -8,6 +8,7 @@ import { loadProjectDocs, loadProjectInfo } from '../../../model/project.js';
 import { loadShuttleIndex, loadShuttleMapSvg } from '../../../model/shuttle.js';
 import { isSkipCache } from '../../../utils/cache.js';
 import { fetchTextAsset } from '../../../utils/context.js';
+import { escapeHtml } from '../../../utils/html.js';
 import { notFound } from '../../../utils/notFound.js';
 import { getBaseURL } from '../../../utils/urls.js';
 
@@ -78,19 +79,15 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
         '</title>',
         [
           `</title>`,
-          `<meta property="og:image" content="${previewImageUrl}" />`,
+          `<meta property="og:image" content="${escapeHtml(previewImageUrl)}" />`,
           `<meta property="og:image:width" content="1200" />`,
           `<meta property="og:image:height" content="630" />`,
           '<meta name="twitter:card" content="summary_large_image"/>',
         ].join('\n'),
       )
-      .replaceAll('__ttreplace_shuttle_id__', shuttle)
-      .replaceAll('__ttreplace_project_id__', project)
-      .replaceAll('{{SHUTTLE_TITLE}}', shuttleIndex.name)
-      .replaceAll('{{TITLE}}', title)
-      .replaceAll('{{DESCRIPTION}}', projectInfo.description)
-      .replaceAll(
-        '{{CONTENT}}',
+      // {{CONTENT}} goes first, so placeholder text in a title or description is never
+      // replaced with page HTML. Replacer functions keep `$&`, `$'` in user text literal.
+      .replaceAll('{{CONTENT}}', () =>
         renderToString(
           ProjectPage({
             shuttle,
@@ -100,7 +97,12 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
             shuttleMapSvg,
           }),
         ),
-      ),
+      )
+      .replaceAll('__ttreplace_shuttle_id__', () => escapeHtml(shuttle))
+      .replaceAll('__ttreplace_project_id__', () => escapeHtml(project))
+      .replaceAll('{{SHUTTLE_TITLE}}', () => escapeHtml(shuttleIndex.name))
+      .replaceAll('{{TITLE}}', () => escapeHtml(title))
+      .replaceAll('{{DESCRIPTION}}', () => escapeHtml(projectInfo.description)),
     {
       headers: {
         'Content-Type': 'text/html',
