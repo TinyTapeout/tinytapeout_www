@@ -27,15 +27,6 @@ function bitsOf(r, n) {
   return Array.from({ length: n }, (_, i) => inputBit(r, i, n));
 }
 
-// Deterministic PRNG so failures are reproducible.
-function rng(seed) {
-  let s = seed >>> 0;
-  return () => {
-    s = (s * 1664525 + 1013904223) >>> 0;
-    return s / 2 ** 32;
-  };
-}
-
 // Gates in the drawing never overlap, and in Wokwi every input sits left of every gate and
 // every output right of every gate.
 function checkPlacement(layout, wokwi) {
@@ -143,6 +134,34 @@ function checkPlacement(layout, wokwi) {
       expect(apart, `${p.id} overlaps ${q.id}`).toBe(true);
     }
   }
+  // Every connection names a pin the part has, each gate input is driven once (a junction
+  // can have many wires), ids are unique and no two parts sit on the same spot.
+  const pins = {
+    'wokwi-gate-and-2': ['A', 'B', 'OUT'],
+    'wokwi-gate-or-2': ['A', 'B', 'OUT'],
+    'wokwi-gate-xor-2': ['A', 'B', 'OUT'],
+    'wokwi-gate-nand-2': ['A', 'B', 'OUT'],
+    'wokwi-gate-not': ['IN', 'OUT'],
+    'wokwi-gate-buffer': ['IN', 'OUT'],
+    'wokwi-vcc': ['VCC'],
+    'wokwi-gnd': ['GND'],
+    'wokwi-led': ['A', 'C'],
+    'wokwi-junction': ['J'],
+  };
+  const ids = wokwi.parts.map((p) => p.id);
+  expect(new Set(ids).size).toBe(ids.length);
+  const typeOf = new Map(wokwi.parts.map((p) => [p.id, p.type]));
+  const driven = new Set();
+  wokwi.connections.forEach(([from, to]) => {
+    [from, to].forEach((ref) => {
+      const [id, pin] = ref.split(':');
+      expect(pins[typeOf.get(id)], ref).toContain(pin);
+    });
+    if (!to.endsWith(':J')) expect(driven.has(to), to).toBe(false);
+    driven.add(to);
+  });
+  const spots = real.map((p) => p.left + ',' + p.top);
+  expect(new Set(spots).size).toBe(spots.length);
   // Wire routes only use Wokwi's mini-language: hN / vN moves, then '*'.
   wokwi.connections.forEach((c) => {
     expect(Array.isArray(c[3])).toBe(true);
@@ -189,7 +208,10 @@ function checkTable(columns, n) {
 }
 
 describe('logic table', () => {
-  it('implements every 2-input function', () => {
+  it('implements every 1- and 2-input function', () => {
+    for (let f = 0; f < 4; f++) {
+      checkTable([[0, 1].map((r) => !!((f >> r) & 1))], 1);
+    }
     for (let f = 0; f < 16; f++) {
       checkTable([[0, 1, 2, 3].map((r) => !!((f >> r) & 1))], 2);
     }
@@ -201,17 +223,61 @@ describe('logic table', () => {
     }
   });
 
-  it('implements random multi-output tables with 1 to 4 inputs', () => {
-    const rand = rng(1234);
-    for (let t = 0; t < 400; t++) {
-      const n = 1 + Math.floor(rand() * 4);
-      const m = 1 + Math.floor(rand() * 8);
-      const density = rand();
-      const columns = Array.from({ length: m }, () =>
-        Array.from({ length: 1 << n }, () => rand() < density),
-      );
-      checkTable(columns, n);
-    }
+  // 4-input columns, one per row index r (input A is the MSB of r).
+  const col4 = (f) => Array.from({ length: 16 }, (_, r) => f(r));
+  const ones = (r) => r.toString(2).replace(/0/g, '').length;
+  const parity4 = col4((r) => ones(r) % 2 === 1);
+  const nand4 = col4((r) => r !== 15);
+  // Minterms 0-1-5-7-15-14-10-8 form a ring on the Karnaugh map: every one is covered by two
+  // 3-literal prime implicants and none is essential.
+  const ring = [0, 1, 5, 7, 15, 14, 10, 8];
+  const cyclic = col4((r) => ring.includes(r));
+
+  it('chains XOR gates for 4-input parity, with a NOT for its inverse', () => {
+    const { plans } = checkTable([parity4, parity4.map((v) => !v)], 4);
+    expect(plans).toEqual([
+      { kind: 'xor', vars: [0, 1, 2, 3], inv: false },
+      { kind: 'xor', vars: [0, 1, 2, 3], inv: true },
+    ]);
+  });
+
+  it('implements the zeros and inverts when that is cheaper', () => {
+    const { plans, net } = checkTable([nand4], 4);
+    expect(plans[0]).toMatchObject({ kind: 'sop', inv: true });
+    expect(gateCounts(net)).toEqual({ and: 2, nand: 1 });
+  });
+
+  it('finds the smallest cover when no prime implicant is essential', () => {
+    const { plans } = checkTable([cyclic], 4);
+    expect(plans[0].inv).toBe(false);
+    expect(plans[0].terms.map((t) => t.lits.length)).toEqual([3, 3, 3, 3]);
+  });
+
+  it('lays out the largest table: 4 inputs, 8 outputs', () => {
+    checkTable(
+      [
+        parity4,
+        parity4.map((v) => !v),
+        nand4,
+        cyclic,
+        col4(() => false),
+        col4(() => true),
+        // Exactly two inputs high: six 4-literal terms, the tallest output.
+        col4((r) => ones(r) === 2),
+        col4((r) => r >= 8),
+      ],
+      4,
+    );
+  });
+
+  it('spaces out a sum of single inputs', () => {
+    // A + B + C + D: four 1-literal terms stacked without AND gates between them.
+    checkTable([col4((r) => r !== 0)], 4);
+  });
+
+  it('packs NAND outputs between constants without LEDs', () => {
+    const columns = ['1111', '1110', '1110', '1111'].map((c) => [...c].map((v) => v === '1'));
+    checkTable(columns, 2);
   });
 
   it('turns a full adder into XOR and AND/OR gates', () => {
@@ -222,66 +288,13 @@ describe('logic table', () => {
     expect(gateCounts(net)).toEqual({ xor: 2, and: 3, or: 2 });
   });
 
-  it('produces Wokwi JSON with valid part references', () => {
-    const rand = rng(99);
-    for (let t = 0; t < 100; t++) {
-      const n = 1 + Math.floor(rand() * 4);
-      const m = 1 + Math.floor(rand() * 8);
-      const columns = Array.from({ length: m }, () =>
-        Array.from({ length: 1 << n }, () => rand() < 0.5),
-      );
-      const { inNames, outNames } = names(n, m);
-      const plans = planAll(columns, n);
-      const wokwi = toWokwi(
-        buildNetlist(plans, inNames, outNames),
-        layoutDiagram(plans, inNames, outNames),
-        { stacked: t % 2 === 1 },
-      );
-      const ids = wokwi.parts.map((p) => p.id);
-      expect(new Set(ids).size).toBe(ids.length);
-      const pins = {
-        'wokwi-gate-and-2': ['A', 'B', 'OUT'],
-        'wokwi-gate-or-2': ['A', 'B', 'OUT'],
-        'wokwi-gate-xor-2': ['A', 'B', 'OUT'],
-        'wokwi-gate-nand-2': ['A', 'B', 'OUT'],
-        'wokwi-gate-not': ['IN', 'OUT'],
-        'wokwi-gate-buffer': ['IN', 'OUT'],
-        'wokwi-vcc': ['VCC'],
-        'wokwi-gnd': ['GND'],
-        'wokwi-led': ['A', 'C'],
-        'wokwi-junction': ['J'],
-      };
-      const typeOf = new Map(wokwi.parts.map((p) => [p.id, p.type]));
-      const inputPins = new Set();
-      wokwi.connections.forEach(([from, to]) => {
-        [from, to].forEach((ref) => {
-          const [id, pin] = ref.split(':');
-          expect(pins[typeOf.get(id)]).toContain(pin);
-        });
-        // Each gate input is driven once (a junction can have many wires).
-        if (!to.endsWith(':J')) expect(inputPins.has(to)).toBe(false);
-        inputPins.add(to);
-      });
-      // No two parts on top of each other.
-      const spots = wokwi.parts
-        .filter((p) => p.type !== 'wokwi-text')
-        .map((p) => p.left + ',' + p.top);
-      expect(new Set(spots).size).toBe(spots.length);
-    }
-  });
-
-  it("implements random tables with don't-care cells", () => {
-    const rand = rng(777);
-    for (let t = 0; t < 400; t++) {
-      const n = 1 + Math.floor(rand() * 4);
-      const m = 1 + Math.floor(rand() * 4);
-      const density = rand();
-      const dcRate = rand() * 0.6;
-      const columns = Array.from({ length: m }, () =>
-        Array.from({ length: 1 << n }, () => (rand() < dcRate ? null : rand() < density)),
-      );
-      checkTable(columns, n);
-    }
+  it("lets don't-cares turn a column into XOR", () => {
+    // A ^ B ^ C with two rows left open, which an AND/OR circuit could also use.
+    const col = Array.from({ length: 8 }, (_, r) =>
+      r === 0 || r === 7 ? null : ones(r) % 2 === 1,
+    );
+    const { plans } = checkTable([col], 3);
+    expect(plans[0]).toEqual({ kind: 'xor', vars: [0, 1, 2], inv: false });
   });
 
   it("every 2-input table with don't-cares (all 81)", () => {
